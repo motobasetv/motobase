@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MOTOBASE</title>
-  <meta name="description" content="MOTOBASE 공식 링크 모음 — 유튜브, 인스타그램, 네이버 블로그, 문의">
+  <meta name="description" content="MOTOBASE 공식 링크 모음 — 유튜브, 인스타그램, 네이버 블로그, 찾아오는 길, 문의">
   <meta property="og:title" content="MOTOBASE">
   <meta property="og:description" content="MOTOBASE 공식 링크 모음">
   <meta property="og:url" content="https://motobase.co.kr/">
@@ -22,125 +22,194 @@
   <style>
     :root {
       --ink: #231916;      /* 로고의 짙은 바탕색 */
+      --ink2: #3a2c28;
       --blue: #2EA7E0;     /* 로고의 하늘색 */
       --paper: #EDEEEE;
       --card: #FFFFFF;
       --muted: #6B6563;
+      --soft: #D9D3D0;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; min-width: 0; }
     html, body { margin: 0; }
     body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--paper);
-      color: var(--ink);
+      min-height: 100vh; min-height: 100dvh;
+      background: var(--paper); color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 56px 16px 32px;
+      word-break: keep-all;
+      padding: 40px 16px 28px;
     }
-    main { width: 100%; max-width: 440px; display: flex; flex-direction: column; }
+    main { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+    .col { flex: 1 1 380px; }
 
-    .logo { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
-    .tagline { text-align: center; color: var(--muted); font-size: 15px; margin: 20px 0 36px; }
+    /* 소개 카드 */
+    .intro { background: var(--ink); color: #fff; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 22px; }
+    .intro h1 { margin: 0; }
+    .logo { display: block; width: 100%; max-width: 300px; height: auto; }
+    .intro h2 { margin: 0; font-size: clamp(26px, 4vw, 32px); line-height: 1.25; font-weight: 700; }
+    .intro p { margin: 10px 0 0; color: var(--soft); font-size: 16px; line-height: 1.6; }
+    .photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; background: var(--ink2); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fact { background: var(--ink2); border-radius: 12px; padding: 12px 14px; }
+    .fact small { display: block; color: #BFB6B2; font-size: 13px; }
+    .fact b { font-size: 15px; font-weight: 600; }
 
+    /* 링크 버튼 */
     .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .link {
       display: flex; align-items: center; gap: 14px;
-      min-height: 60px; padding: 0 18px;
-      background: var(--ink); color: #fff;
-      border-radius: 14px;
+      min-height: 62px; padding: 0 18px;
+      background: var(--ink); color: #fff; border-radius: 14px;
       text-decoration: none; font-size: 16px; font-weight: 600;
       transition: transform .15s ease, background-color .15s ease;
     }
-    .link:hover { background: #3a2c28; transform: translateY(-2px); }
-    .link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .link:hover { background: var(--ink2); transform: translateY(-2px); }
+    .link.map { background: var(--blue); }
+    .link.map:hover { background: #1f93c9; }
+    .link:focus-visible, .copy:focus-visible, .card a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .link svg { flex: none; width: 24px; height: 24px; }
     .link .label { flex: 1; }
     .link .arrow { color: var(--blue); font-size: 18px; }
+    .link.map .arrow { color: #fff; }
 
-    .mail {
-      margin-top: 28px; padding: 18px;
-      background: var(--card); border-radius: 14px;
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    .mail + .mail { margin-top: 12px; }
-    .mail svg { width: 22px; height: 22px; fill: var(--blue); flex: none; }
-    .mail-text { flex: 1; min-width: 0; }
-    .mail-text small { display: block; color: var(--muted); font-size: 13px; }
-    .mail-text a { color: var(--ink); font-weight: 600; text-decoration: none; word-break: break-all; }
-    .mail-text a:hover { color: var(--blue); }
+    /* 흰 카드 */
+    .card { margin-top: 12px; padding: 16px 18px; background: var(--card); border-radius: 14px; display: flex; align-items: center; gap: 12px; }
+    .card.first { margin-top: 24px; }
+    .card > svg { width: 22px; height: 22px; fill: var(--blue); flex: none; }
+    .card-text { flex: 1; }
+    .card-text small { display: block; color: var(--muted); font-size: 13px; }
+    .card-text a { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .card-text a:hover { color: var(--blue); }
+    .video { text-decoration: none; color: var(--ink); }
+    .video img { width: 128px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: none; background: #E3E1DF; }
+    .video b { display: block; font-size: 15px; line-height: 1.4; margin-top: 2px; }
     .copy {
       border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
-      border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer;
+      border-radius: 999px; min-height: 44px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
     }
     .copy:hover { background: var(--ink); color: #fff; }
 
-    footer { margin-top: auto; padding-top: 48px; text-align: center; font-size: 12px; color: var(--muted); }
+    footer { max-width: 1040px; margin: 36px auto 0; text-align: center; font-size: 13px; color: var(--muted); }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } }
   </style>
 </head>
 <body>
+  <!--
+    ▼ 여기만 채우면 돼요. 비워 두면 그 칸은 화면에 안 나와요.
+      - 소개: 한 줄 소개 문장
+      - 주소 / 영업시간: 글자 그대로
+      - 지도: 네이버 지도에서 "공유" → 링크 복사해서 붙여넣기
+      - 영상: 유튜브 영상 주소의 v= 뒤 11자리 (예: dQw4w9WgXcQ) 와 제목
+      - 사진: assets/hero.jpg 파일을 올리면 자동으로 나와요
+  -->
+  <script>
+    window.MOTOBASE = {
+      intro: "",
+      address: "",
+      hours: "",
+      mapUrl: "",
+      videoId: "",
+      videoTitle: ""
+    };
+  </script>
+
   <main>
-    <h1 style="margin:0">
-      <img class="logo" src="assets/logo.svg" alt="MOTOBASE" width="360" height="88">
-    </h1>
-    <p class="tagline">모토베이스 공식 채널</p>
-
-    <ul class="links">
-      <li>
-        <a class="link" href="https://www.youtube.com/@motobaseTV"target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4A3 3 0 0 0 .5 6.5 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1C4.5 20 12 20 12 20s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.5z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6z"/></svg>
-          <span class="label">YouTube</span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="link" href="https://www.instagram.com/motobasetv"target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><path fill="url(#ig-grad)" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
-          <span class="label">Instagram</span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="link" href="https://blog.naver.com/motobase2025"target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#03C75A" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path fill="#FFFFFF" d="M7.5 7v10h3.3v-5.2L14.3 17h3.2V7h-3.3v5.2L10.7 7H7.5z"/></svg>
-          <span class="label">네이버 블로그</span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
-
-    <!-- 메일 주소는 스팸 수집 봇을 줄이기 위해 스크립트로 조합합니다 -->
-    <div class="mail">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.2L3.4 6.5v11.5h17.2V6.5L12 12.2zM4.6 6 12 10.9 19.4 6H4.6z"/></svg>
-      <div class="mail-text">
-        <small>문의 · 협업 제안</small>
-        <a id="mail" data-u="motocross" data-d="empal.com" href="#">메일 주소 보기</a>
+    <section class="col intro">
+      <h1><img class="logo" src="assets/logo.svg" alt="MOTOBASE" width="300" height="73"></h1>
+      <div>
+        <h2>오토바이 정비,<br>있는 그대로 기록합니다</h2>
+        <p id="intro">정비 현장과 노하우를 유튜브, 인스타그램, 블로그로 나눕니다.</p>
       </div>
-      <button class="copy" id="copy" type="button">복사</button>
-    </div>
-
-    <div class="mail">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
-      <div class="mail-text">
-        <small>전화 문의</small>
-        <a href="tel:032-671-5410">032-671-5410</a>
+      <img class="photo" id="photo" src="assets/hero.jpg" alt="모토베이스 정비 작업 모습" hidden onload="this.hidden=false" onerror="this.remove()">
+      <div class="facts" id="facts" hidden>
+        <div class="fact" id="f-addr"><small>위치</small><b></b></div>
+        <div class="fact" id="f-hours"><small>영업시간</small><b></b></div>
       </div>
-    </div>
+    </section>
 
-    <footer>© 2025 MOTOBASE · motobase.co.kr</footer>
+    <section class="col">
+      <ul class="links">
+        <li>
+          <a class="link" href="https://www.youtube.com/@motobaseTV" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4A3 3 0 0 0 .5 6.5 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1C4.5 20 12 20 12 20s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.5z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6z"/></svg>
+            <span class="label">YouTube</span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://www.instagram.com/motobasetv" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><path fill="url(#ig-grad)" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+            <span class="label">Instagram</span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://blog.naver.com/motobase2025" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#03C75A" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path fill="#FFFFFF" d="M7.5 7v10h3.3v-5.2L14.3 17h3.2V7h-3.3v5.2L10.7 7H7.5z"/></svg>
+            <span class="label">네이버 블로그</span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li id="map-item" hidden>
+          <a class="link map" id="map" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span class="label">찾아오는 길 · 네이버 지도</span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="card first video" id="video" href="#" target="_blank" rel="noopener" hidden>
+        <img id="video-thumb" alt="">
+        <span class="card-text"><small>최신 영상</small><b id="video-title"></b></span>
+      </a>
+
+      <!-- 메일 주소는 스팸 수집 봇을 줄이기 위해 스크립트로 조합합니다 -->
+      <div class="card" id="mail-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.2L3.4 6.5v11.5h17.2V6.5L12 12.2zM4.6 6 12 10.9 19.4 6H4.6z"/></svg>
+        <div class="card-text">
+          <small>문의 · 협업 제안</small>
+          <a id="mail" data-u="motocross" data-d="empal.com" href="#">메일 주소 보기</a>
+        </div>
+        <button class="copy" id="copy" type="button">복사</button>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+        <div class="card-text">
+          <small>전화 문의</small>
+          <a href="tel:032-671-5410">032-671-5410</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>MOTOBASE · Since 2025</footer>
 
   <script>
     (function () {
-      var a = document.getElementById('mail');
+      var c = window.MOTOBASE || {};
+      var $ = function (id) { return document.getElementById(id); };
+
+      if (c.intro) $('intro').textContent = c.intro;
+      if (c.address) $('f-addr').querySelector('b').textContent = c.address; else $('f-addr').hidden = true;
+      if (c.hours) $('f-hours').querySelector('b').textContent = c.hours; else $('f-hours').hidden = true;
+      if (c.address || c.hours) $('facts').hidden = false;
+      if (c.address && !c.hours || !c.address && c.hours) $('facts').style.gridTemplateColumns = '1fr';
+      if (/^https:\/\//.test(c.mapUrl || '')) { $('map').href = c.mapUrl; $('map-item').hidden = false; }
+      if (/^[\w-]{11}$/.test(c.videoId || '')) {
+        $('video').href = 'https://www.youtube.com/watch?v=' + c.videoId;
+        $('video-thumb').src = 'https://i.ytimg.com/vi/' + c.videoId + '/mqdefault.jpg';
+        $('video-title').textContent = c.videoTitle || '최신 영상 보기';
+        $('video').hidden = false;
+      }
+      // 영상 카드가 없으면 메일 카드가 첫 흰 카드
+      if ($('video').hidden) $('mail-card').classList.add('first');
+
+      var a = $('mail');
       var addr = a.dataset.u + '@' + a.dataset.d;
       a.href = 'mailto:' + addr;
       a.textContent = addr;
-      document.getElementById('copy').dataset.copy = addr;
-      document.querySelectorAll('.copy').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var done = function () { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1500); };
-          if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {});
-        });
+      var btn = $('copy');
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(addr).then(done, function () {});
       });
     })();
   </script>
