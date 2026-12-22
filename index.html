@@ -79,7 +79,7 @@
     .nav i { font-style: normal; width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
     .naver i { background: #03C75A; color: #fff; }
     .kakao i { background: #FEE500; color: #191919; }
-    .nav .tm { width: 20px; height: 20px; flex: none; }
+    .nav .tm { width: 20px; height: 20px; flex: none; border-radius: 5px; }
     .link:focus-visible, .copy:focus-visible, .card a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .link svg { flex: none; width: 24px; height: 24px; }
     .link .label { flex: 1; }
@@ -116,6 +116,7 @@
       - 길안내: placeName(가게 이름), naverPlaceId(네이버 플레이스 번호), lat/lng(위도/경도) — 채우면 네이버·카카오·티맵 버튼이 나와요
       - 영상: 유튜브 영상 주소의 v= 뒤 11자리 (예: dQw4w9WgXcQ) 와 제목
       - 사진: assets/hero.jpg 파일을 올리면 자동으로 나와요
+      - 길안내 아이콘: assets 폴더에 navermap.png / kakaomap.png / tmap.png 를 올리면 그 이미지로 바뀌어요
   -->
   <script>
     window.MOTOBASE = {
@@ -175,9 +176,9 @@
         </summary>
         <p class="route-addr" id="route-addr"></p>
         <div class="route-btns">
-          <a class="nav naver" id="nav-naver" href="#" target="_blank" rel="noopener"><i>N</i>네이버 지도</a>
-          <a class="nav kakao" id="nav-kakao" href="#" target="_blank" rel="noopener"><i>K</i>카카오맵</a>
-          <a class="nav tmap" id="nav-tmap" href="#"><svg class="tm" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="tm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="0.5" stop-color="#7B4DFF"/><stop offset="1" stop-color="#FF4F9A"/></linearGradient></defs><path fill="url(#tm-g)" d="M2.5 3.5h15a1.5 1.5 0 0 1 0 3H12v9.5a2 2 0 0 1-4 0V6.5H2.5a1.5 1.5 0 0 1 0-3z"/></svg>티맵</a>
+          <a class="nav naver" id="nav-naver" href="#" target="_blank" rel="noopener"><img class="tm" src="assets/navermap.png" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()" onerror="this.remove()"><i>N</i>네이버 지도</a>
+          <a class="nav kakao" id="nav-kakao" href="#" target="_blank" rel="noopener"><img class="tm" src="assets/kakaomap.png" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()" onerror="this.remove()"><i>K</i>카카오맵</a>
+          <a class="nav tmap" id="nav-tmap" href="#"><img class="tm" src="assets/tmap.png" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()" onerror="this.remove()"><svg class="tm" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="tm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="0.5" stop-color="#7B4DFF"/><stop offset="1" stop-color="#FF4F9A"/></linearGradient></defs><path fill="url(#tm-g)" d="M2.5 3.5h15a1.5 1.5 0 0 1 0 3H12v9.5a2 2 0 0 1-4 0V6.5H2.5a1.5 1.5 0 0 1 0-3z"/></svg>티맵</a>
         </div>
       </details>
 
