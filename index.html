@@ -113,16 +113,18 @@
     ▼ 여기만 채우면 돼요. 비워 두면 그 칸은 화면에 안 나와요.
       - 소개: 한 줄 소개 문장
       - 주소 / 영업시간: 글자 그대로
-      - 길안내: placeName(가게 이름), lat/lng(위도/경도) — 채우면 네이버·카카오·티맵 버튼이 나와요
+      - 길안내: placeName(가게 이름), naverPlaceId(네이버 플레이스 번호), lat/lng(위도/경도) — 채우면 네이버·카카오·티맵 버튼이 나와요
       - 영상: 유튜브 영상 주소의 v= 뒤 11자리 (예: dQw4w9WgXcQ) 와 제목
       - 사진: assets/hero.jpg 파일을 올리면 자동으로 나와요
   -->
   <script>
     window.MOTOBASE = {
       intro: "",
-      address: "경기 부천시 오정구 역곡로 494 1층",
+      address: "경기 부천시 오정구 역곡로 494",
       hours: "월–토 09:30–19:00 · 일요일·공휴일 휴무",
       placeName: "모토베이스",
+      naverPlaceId: "2041640153",
+      naverShareUrl: "https://naver.me/FmGuYHEe",
       lat: 37.5288913,
       lng: 126.8163665,
       videoId: "",
@@ -224,17 +226,24 @@
       if (typeof c.lat === 'number' && typeof c.lng === 'number') {
         var name = c.placeName || 'MOTOBASE';
         var en = encodeURIComponent(name);
-        var q = encodeURIComponent(name + ' ' + (c.address || ''));
         var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        var naverWeb = 'https://map.naver.com/p/search/' + q;
-        var naverApp = 'nmap://route/car?dlat=' + c.lat + '&dlng=' + c.lng + '&dname=' + en + '&appname=motobase.co.kr';
+        // 네이버는 플레이스 번호로 가게 페이지를 바로 엽니다 (번호가 없으면 이름 검색)
+        var pid = String(c.naverPlaceId || '').replace(/\D/g, '');
+        var naverWeb = pid
+          ? (mobile ? 'https://m.place.naver.com/place/' + pid + '/home' : 'https://map.naver.com/p/entry/place/' + pid)
+          : 'https://map.naver.com/p/search/' + en;
+        var naverApp = pid
+          ? 'nmap://place?id=' + pid + '&appname=motobase.co.kr'
+          : 'nmap://search?query=' + en + '&appname=motobase.co.kr';
         var tmapApp = 'tmap://route?goalname=' + en + '&goalx=' + c.lng + '&goaly=' + c.lat;
         var tmapStore = /Android/i.test(navigator.userAgent)
           ? 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku'
           : 'https://apps.apple.com/kr/app/id431589174';
         // 카카오맵 웹 링크는 휴대폰에서 카카오맵 앱 길찾기로 바로 이어집니다
         $('nav-kakao').href = 'https://map.kakao.com/link/to/' + en + ',' + c.lat + ',' + c.lng;
-        $('nav-naver').href = naverWeb;
+        // 네이버 지도 앱의 "공유" 링크가 있으면 그걸 그대로 씁니다 (휴대폰에선 앱으로 바로 열려요)
+        var share = /^https:\/\/naver\.me\//.test(c.naverShareUrl || '') ? c.naverShareUrl : '';
+        $('nav-naver').href = share || naverWeb;
         var tryApp = function (appUrl, fallback) {
           return function (e) {
             e.preventDefault();
@@ -245,7 +254,7 @@
           };
         };
         if (mobile) {
-          $('nav-naver').addEventListener('click', tryApp(naverApp, naverWeb));
+          if (!share) $('nav-naver').addEventListener('click', tryApp(naverApp, naverWeb));
           $('nav-tmap').addEventListener('click', tryApp(tmapApp, tmapStore));
         } else {
           $('nav-tmap').hidden = true; // 티맵은 휴대폰 앱 전용
